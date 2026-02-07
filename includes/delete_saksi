@@ -1,0 +1,17 @@
+<?php
+// Tidak diperlukan karena hapus langsung dari dashboard.php
+// Tapi jika ingin file terpisah:
+session_start();
+if (!isset($_SESSION['admin_logged_in']) || !$_SESSION['admin_logged_in']) {
+    die("Akses ditolak.");
+}
+
+include 'includes/db.php';
+
+if (isset($_POST['nomor_perkara'])) {
+    $nomor_perkara = $_POST['nomor_perkara'];
+    $stmt = $pdo->prepare("DELETE FROM saksi WHERE nomor_perkara = ?");
+    $stmt->execute([$nomor_perkara]);
+    echo "Data berhasil dihapus.";
+}
+?>
